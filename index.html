@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nshuti Yvan | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #7c3aed;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #94a3b8;
+      --light-gray: #e2e8f0;
+      --bg-color: #f8fafc;
+      --text-color: #1e293b;
+      --card-bg: white;
+      --header-bg: white;
+      --footer-bg: #1e293b;
+      --timeline-line: #e2e8f0;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --hover-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0f172a;
+      --text-color: #f8fafc;
+      --card-bg: #1e293b;
+      --header-bg: #1e293b;
+      --footer-bg: #020617;
+      --timeline-line: #334155;
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.25);
+      --hover-shadow: 0 10px 15px -3px rgba(0,0,0,0.25);
+      --dark: #f8fafc;
+      --light: #1e293b;
+      --gray: #94a3b8;
+      --light-gray: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--header-bg);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      z-index: 100;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      bottom: -5px;
+      left: 0;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--light-gray);
+      border-radius: 2rem;
+      padding: 0.25rem;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .theme-toggle-btn {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background-color: var(--primary);
+      position: absolute;
+      left: 0.25rem;
+      transition: transform 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    [data-theme="dark"] .theme-toggle-btn {
+      transform: translateX(1.75rem);
+    }
+
+    .theme-icon {
+      font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 4rem;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.2) 100%);
+      z-index: 1;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .profile-image {
+      flex: 1;
+      position: relative;
+      max-width: 400px;
+    }
+
+    .profile-image img {
+      width: 100%;
+      border-radius: 50%;
+      box-shadow: var(--hover-shadow);
+      border: 5px solid white;
+      transform: scale(1);
+      transition: transform 0.5s ease;
+    }
+
+    .profile-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .profile-text {
+      flex: 1;
+      color: white;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2rem;
+      border-radius: 1rem;
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .greeting {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .name {
+      font-size: 4rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+      background: linear-gradient(45deg, white, var(--light));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .profession {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .bio {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      max-width: 600px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.2);
+      color: white;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      background-color: white;
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: white;
+      color: var(--primary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      visibility: visible;
+      opacity: 1;
+      transition: background-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
+      z-index: 10;
+      min-width: 130px;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 2px solid white;
+      color: white;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background-color: white;
+      color: var(--primary);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Particle Background */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    /* Other Sections */
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 3rem;
+      text-align: center;
+      position: relative;
+      color: var(--text-color);
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      margin: 1rem auto;
+      border-radius: 2px;
+    }
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-card {
+      background-color: var(--card-bg);
+      border-radius: 0.5rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .skill-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-color);
+    }
+
+    .skill-card i {
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .skill-card p {
+      color: var(--gray);
+    }
+
+    .experience-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .experience-timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .experience-timeline::before {
+      content: '';
+      position: absolute;
+      left: 1.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--timeline-line);
+    }
+
+    .experience-item {
+      position: relative;
+      padding-bottom: 3rem;
+    }
+
+    .experience-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      left: -3.5rem;
+      top: 0.25rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 50%;
+      background-color: var(--primary);
+      border: 3px solid var(--bg-color);
+      z-index: 1;
+    }
+
+    .experience-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .company {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-color);
+    }
+
+    .duration {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .role {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .experience-description {
+      color: var(--text-color);
+      background-color: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      background-color: var(--footer-bg);
+      color: white;
+      padding: 4rem 0 2rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    .copyright {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 992px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-text {
+        align-items: center;
+      }
+
+      .bio {
+        max-width: 100%;
+      }
+
+      .name {
+        font-size: 3rem;
+      }
+
+      .profession {
+        font-size: 1.5rem;
+      }
+
+      .btn-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background-color: var(--header-bg);
+        flex-direction: column;
+        padding: 2rem;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .name {
+        font-size: 2.5rem;
+      }
+
+      .profession {
+        font-size: 1.25rem;
+      }
+
+      .btn-container {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .btn {
+        min-width: 150px;
+      }
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease-in-out both;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .project-card {
+      background-color: var(--card-bg);
+      border-radius: 0.5rem;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .project-card i {
+      font-size: 2rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-color);
+    }
+
+    .project-desc {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header data-aos="fade-down">
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Yvan • Portfolio</a>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <div class="theme-toggle" id="themeToggle">
+            <span class="theme-toggle-btn">
+              <i class="fas fa-sun theme-icon"></i>
+            </span>
+            <span class="theme-icon"><i class="fas fa-sun"></i></span>
+            <span class="theme-icon"><i class="fas fa-moon"></i></span>
+          </div>
+        </div>
+        <button class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="about">
+    <div id="particles-js"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="profile-image">
+          <img src="Focussed.jpg" alt="Nshuti Yvan" />
+        </div>
+        <div class="profile-text">
+          <p class="greeting">Hello, I'm</p>
+          <h1 class="name">Nshuti Yvan</h1>
+          <h2 class="profession">Aspiring Software Engineer & Innovator</h2>
+          <p class="bio">
+            I'm a passionate Software Engineering student at AUCA, actively building solutions with emerging technologies. I'm deeply involved at the AUCA Innovation Center where I lead and contribute to projects in healthtech, data science, and mobile development. I aim to make a positive impact through innovation and education.
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fas fa-envelope"></i></a>
+          </div>
+          <div class="btn-container">
+            <a href="#contact" class="btn">Contact Me</a>
+            <a href="cv.pdf" class="btn btn-outline">Download CV</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section" id="skills">
+    <div class="container">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-container">
+        <div class="skill-card">
+          <h3><i class="fas fa-server"></i> Backend Development</h3>
+          <p>Proficient in Node.js, Python (Django, Flask), and Java Spring Boot. Experience designing RESTful APIs and microservices architectures.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-code"></i> Frontend Development</h3>
+          <p>Proficient in React, TypeScript, HTML5, and modern JavaScript (ES6+). Experienced in building responsive user interfaces with strong attention to detail.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-mobile-alt"></i> Mobile Development</h3>
+          <p>Skilled in Flutter for cross-platform mobile applications development, with a user-centric design approach.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-drafting-compass"></i> UI/UX Design</h3>
+          <p>Experienced in creating high-fidelity prototypes and design systems using Figma. Strong foundation in design thinking and usability principles.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-terminal"></i> Linux & Cybersecurity</h3>
+          <p>Hands-on experience with Linux systems and cybersecurity fundamentals including system administration and ethical practices.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-cloud"></i> DevOps & Cloud</h3>
+          <p>Knowledgeable in containerization using Docker and Kubernetes. Practical exposure through real-world projects in cloud environments.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-brain"></i> Big Data & Machine Learning</h3>
+          <p>Familiar with data pipelines and introductory machine learning concepts, including implementation in collaborative projects.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-map"></i> Geospatial Analysis</h3>
+          <p>Worked on projects involving location-based data and geospatial technologies for real-world problem solving.</p>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fab fa-microsoft"></i> Microsoft 365</h3>
+          <p>Certified in Microsoft 365 Fundamentals with understanding of productivity, collaboration, and cloud-based solutions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section class="section" id="experience">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Work Experience</h2>
+      <div class="experience-container">
+        <div class="experience-timeline">
+          <div class="experience-item" data-aos="fade-up">
+            <div class="experience-header">
+              <span class="company">Liquid Intelligent Technologies</span>
+              <span class="duration">2021 - 2023</span>
+            </div>
+            <h4 class="role">Cloud Department</h4>
+            <div class="experience-description">
+              <p>Worked with the Cloud Sales unit contributing to new service models and internal tools for customer engagement.</p>
+            </div>
+          </div>
+          <div class="experience-item" data-aos="fade-up">
+            <div class="experience-header">
+              <span class="company">Archangels</span>
+              <span class="duration">2023 - 2024</span>
+            </div>
+            <h4 class="role">IT Department</h4>
+            <div class="experience-description">
+              <p>Supported both frontend and backend development initiatives for internal and client-facing systems.</p>
+            </div>
+          </div>
+          <div class="experience-item" data-aos="fade-up">
+            <div class="experience-header">
+              <span class="company">AUCA Innovation Center</span>
+              <span class="duration">2024 - Present</span>
+            </div>
+            <h4 class="role">Developer & Project Lead</h4>
+            <div class="experience-description">
+              <p>Leading the development of digital health solutions in partnership with Mastercard Foundation and MINICT Rwanda. Actively involved in training, research, and emerging technology innovation.</p>
+            </div>
+          </div>
+          <div class="experience-item" data-aos="fade-up">
+            <div class="experience-header">
+              <span class="company">MINICT x Mastercard Outreach</span>
+              <span class="duration">Present</span>
+            </div>
+            <h4 class="role">Community Outreach Facilitator</h4>
+            <div class="experience-description">
+              <p>Worked with student communities to introduce Big Data and built a machine learning project "Be Your Own Doctor" as part of the "1 Million Rwandan Coders" initiative.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section" id="projects">
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card" data-aos="fade-up">
+          <i class="fas fa-heartbeat"></i>
+          <div class="project-title">SmartTr..</div>
+          <p class="project-desc">This project is currently under development. Details will be shared once it is ready for public release.</p>
+        </div>
+        <div class="project-card" data-aos="fade-up">
+          <i class="fas fa-pills"></i>
+          <div class="project-title">DigiRx</div>
+          <p class="project-desc">This project is currently under development. Details will be shared once it is ready for public release.</p>
+        </div>
+        <div class="project-card" data-aos="fade-up">
+          <i class="fas fa-user-md"></i>
+          <div class="project-title">Be Your Own Doctor</div>
+          <p class="project-desc">A machine learning project that empowers users with personalized medical suggestions based on symptoms. Built in collaboration with MINICT outreach teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#" class="footer-logo">Yvan • Portfolio</a>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-github"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fas fa-envelope"></i></a>
+        </div>
+        <p class="copyright">© 2025 Nshuti Yvan. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({ once: true, duration: 1000, easing: 'ease-in-out' });
+
+    // Theme toggle functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const savedTheme = localStorage.getItem('theme') || 
+                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    body.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'dark') {
+      document.querySelector('.theme-toggle-btn').innerHTML = '<i class="fas fa-moon theme-icon"></i>';
+    }
+    themeToggle.addEventListener('click', () => {
+      const currentTheme = body.getAttribute('data-theme');
+      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+      body.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+      const icon = newTheme === 'dark' ? 'moon' : 'sun';
+      document.querySelector('.theme-toggle-btn').innerHTML = `<i class="fas fa-${icon} theme-icon"></i>`;
+    });
+
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      const navLinks = document.querySelector('.nav-links');
+      navLinks.classList.toggle('active');
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+        if (window.innerWidth <= 768) {
+          document.querySelector('.nav-links').classList.remove('active');
+        }
+      });
+    });
+
+    // GSAP Animations for Hero Section
+    gsap.from(".profile-image img", {
+      duration: 1.5,
+      scale: 0.8,
+      opacity: 0,
+      ease: "elastic.out(1, 0.5)",
+      delay: 0.2
+    });
+
+    gsap.from(".profile-text .greeting", {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      ease: "power3.out",
+      delay: 0.4
+    });
+
+    gsap.from(".profile-text .name", {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      ease: "power3.out",
+      delay: 0.6
+    });
+
+    gsap.from(".profile-text .profession", {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      ease: "power3.out",
+      delay: 0.8
+    });
+
+    gsap.from(".profile-text .bio", {
+      duration: 1,
+      y: 50,
+      opacity: 0,
+      ease: "power3.out",
+      delay: 1
+    });
+
+    gsap.from(".profile-text .social-links a", {
+      duration: 0.8,
+      y: 30,
+      opacity: 0,
+      ease: "power3.out",
+      stagger: 0.1,
+      delay: 1.2
+    });
+
+    gsap.from(".btn-container .btn", {
+      duration: 0.8,
+      y: 20,
+      opacity: 0,
+      ease: "power3.out",
+      stagger: 0.2,
+      delay: 1.4,
+      onComplete: () => {
+        document.querySelectorAll(".btn-container .btn").forEach(btn => {
+          btn.style.opacity = "1";
+          btn.style.visibility = "visible";
+        });
+      }
+    });
+
+    // Particles.js Configuration
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80, density: { enable: true, value_area: 800 } },
+        color: { value: "#ffffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.5, random: true },
+        size: { value: 3, random: true },
+        line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 },
+        move: { enable: true, speed: 2, direction: "none", random: false, straight: false, out_mode: "out" }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true },
+        modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+      },
+      retina_detect: true
+    });
+  </script>
+</body>
+</html>
