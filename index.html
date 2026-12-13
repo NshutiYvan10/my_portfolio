@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nshuti Yvan | Full Stack Developer</title>
   <meta name="description" content="Nshuti Yvan, Software Engineer and Full Stack Developer at the AUCA Innovation Center." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>
     :root {
-      --primary: #2563eb;
+      --primary: #4f46e5;
+      --brand: #4f46e5;
       --primary-dark: #1d4ed8;
       --secondary: #7c3aed;
       --dark: #1e293b;
@@ -21,7 +25,19 @@
       --bg-color: #f8fafc;
       --text-color: #1e293b;
       --card-bg: white;
-      --header-bg: white;
+      --header-bg: rgba(255, 255, 255, 0.94);
+      --header-border: rgba(15, 23, 42, 0.08);
+      --card-border: rgba(15, 23, 42, 0.07);
+      --menu-bg: #ffffff;
+      --section-bg:
+        radial-gradient(75% 60% at 0% 0%, rgba(99, 102, 241, 0.16), transparent 70%),
+        radial-gradient(65% 55% at 100% 100%, rgba(168, 85, 247, 0.13), transparent 70%),
+        #f8fafc;
+      --section-bg-alt:
+        radial-gradient(70% 55% at 100% 0%, rgba(168, 85, 247, 0.13), transparent 70%),
+        radial-gradient(70% 55% at 0% 100%, rgba(56, 189, 248, 0.13), transparent 70%),
+        #f8fafc;
+      --font-display: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --footer-bg: #1e293b;
       --timeline-line: #e2e8f0;
       --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
@@ -29,10 +45,22 @@
     }
 
     [data-theme="dark"] {
-      --bg-color: #0f172a;
+      --bg-color: #0b0f19;
+      --primary: #818cf8;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --menu-bg: #111827;
+      --section-bg:
+        radial-gradient(75% 60% at 0% 0%, rgba(99, 102, 241, 0.32), transparent 70%),
+        radial-gradient(65% 55% at 100% 100%, rgba(168, 85, 247, 0.26), transparent 70%),
+        #0b0f19;
+      --section-bg-alt:
+        radial-gradient(70% 55% at 100% 0%, rgba(168, 85, 247, 0.26), transparent 70%),
+        radial-gradient(70% 55% at 0% 100%, rgba(56, 189, 248, 0.2), transparent 70%),
+        #0b0f19;
       --text-color: #f8fafc;
-      --card-bg: #1e293b;
-      --header-bg: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --header-bg: rgba(11, 15, 25, 0.94);
+      --header-border: rgba(255, 255, 255, 0.08);
       --footer-bg: #020617;
       --timeline-line: #334155;
       --shadow: 0 4px 6px -1px rgba(0,0,0,0.25);
@@ -52,10 +80,17 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
       line-height: 1.6;
       color: var(--text-color);
       background-color: var(--bg-color);
       overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4,
+    .section-title, .company, .project-title, .logo, .footer-logo {
+      font-family: var(--font-display);
+      letter-spacing: -0.01em;
     }
 
     .container {
@@ -67,7 +102,9 @@
     /* Header */
     header {
       background-color: var(--header-bg);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid var(--header-border);
       position: fixed;
       width: 100%;
       z-index: 100;
@@ -77,14 +114,31 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 1.5rem 0;
+      padding: 1.1rem 0;
     }
 
     .logo {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--text-color);
       text-decoration: none;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.6rem;
+      background: var(--text-color);
+      color: var(--bg-color);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
     }
 
     .nav-links {
@@ -95,14 +149,16 @@
 
     .nav-links a {
       color: var(--text-color);
+      opacity: 0.78;
       text-decoration: none;
+      font-size: 0.95rem;
       font-weight: 500;
       transition: color 0.3s;
       position: relative;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      opacity: 1;
     }
 
     .nav-links a::after {
@@ -110,7 +166,7 @@
       position: absolute;
       width: 0;
       height: 2px;
-      background: var(--primary);
+      background: var(--text-color);
       bottom: -5px;
       left: 0;
       transition: width 0.3s;
@@ -131,36 +187,21 @@
 
     /* Theme Toggle */
     .theme-toggle {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--light-gray);
-      border-radius: 2rem;
-      padding: 0.25rem;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .theme-toggle-btn {
-      width: 1.5rem;
-      height: 1.5rem;
-      border-radius: 50%;
-      background-color: var(--primary);
-      position: absolute;
-      left: 0.25rem;
-      transition: transform 0.3s;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: white;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid var(--header-border);
+      background: transparent;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      cursor: pointer;
     }
 
-    [data-theme="dark"] .theme-toggle-btn {
-      transform: translateX(1.75rem);
-    }
-
-    .theme-icon {
-      font-size: 0.9rem;
+    .theme-toggle:hover {
+      background: var(--header-border);
     }
 
     /* Hero Section */
@@ -171,7 +212,7 @@
       align-items: center;
       padding: 8rem 0 4rem;
       overflow: hidden;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
     }
 
     .hero::before {
@@ -230,26 +271,31 @@
     }
 
     .greeting {
-      font-size: 1.5rem;
+      font-size: 0.9rem;
       font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
       margin-bottom: 0.25rem;
     }
 
     .name {
       font-size: 4rem;
-      font-weight: 800;
+      font-weight: 700;
       margin-bottom: 0.25rem;
-      line-height: 1.2;
-      background: linear-gradient(45deg, white, var(--light));
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: linear-gradient(90deg, #ffffff 0%, #e0e7ff 45%, #a5f3fc 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .profession {
-      font-size: 1.75rem;
+      font-size: 1.4rem;
       margin-bottom: 0.5rem;
       font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
     }
 
     .bio {
@@ -278,7 +324,7 @@
 
     .social-links a:hover {
       background-color: white;
-      color: var(--primary);
+      color: var(--brand);
       transform: translateY(-3px);
     }
 
@@ -293,7 +339,7 @@
     .btn {
       display: inline-block;
       background-color: white;
-      color: var(--primary);
+      color: var(--brand);
       padding: 0.75rem 1.5rem;
       border-radius: 0.5rem;
       text-decoration: none;
@@ -311,7 +357,7 @@
     }
 
     .btn:hover {
-      background-color: var(--primary);
+      background-color: var(--brand);
       color: white;
       transform: translateY(-3px);
       box-shadow: 0 6px 12px rgba(0,0,0,0.3);
@@ -326,7 +372,7 @@
 
     .btn-outline:hover {
       background-color: white;
-      color: var(--primary);
+      color: var(--brand);
       box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
 
@@ -343,6 +389,15 @@
     /* Other Sections */
     .section {
       padding: 6rem 0;
+      background: var(--section-bg);
+    }
+
+    #experience, #projects {
+      background: var(--section-bg-alt);
+    }
+
+    section, footer {
+      scroll-margin-top: 72px;
     }
 
     .section-title {
@@ -359,7 +414,7 @@
       display: block;
       width: 80px;
       height: 4px;
-      background: var(--primary);
+      background: linear-gradient(90deg, #6366f1, #a855f7);
       margin: 1rem auto;
       border-radius: 2px;
     }
@@ -372,6 +427,7 @@
 
     .skill-card {
       background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 0.5rem;
       padding: 2rem;
       box-shadow: var(--shadow);
@@ -469,6 +525,7 @@
     .experience-description {
       color: var(--text-color);
       background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
       padding: 1.5rem;
       border-radius: 0.5rem;
       box-shadow: var(--shadow);
@@ -496,7 +553,9 @@
 
     .footer-links {
       display: flex;
-      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 2rem;
       margin-bottom: 2rem;
     }
 
@@ -507,7 +566,7 @@
     }
 
     .footer-links a:hover {
-      color: var(--primary);
+      color: #a5b4fc;
     }
 
     .copyright {
@@ -547,10 +606,11 @@
       .nav-links {
         display: none;
         position: fixed;
-        top: 80px;
+        top: 72px;
         left: 0;
         right: 0;
-        background-color: var(--header-bg);
+        background-color: var(--menu-bg);
+        border-bottom: 1px solid var(--header-border);
         flex-direction: column;
         padding: 2rem;
         box-shadow: 0 5px 10px rgba(0,0,0,0.1);
@@ -599,6 +659,7 @@
 
     .project-card {
       background-color: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 0.5rem;
       box-shadow: var(--shadow);
       padding: 2rem;
@@ -613,7 +674,7 @@
 
     .project-card i {
       font-size: 2rem;
-      color: #2563eb;
+      color: var(--primary);
       margin-bottom: 1rem;
     }
 
@@ -643,7 +704,7 @@
   <header data-aos="fade-down">
     <div class="container">
       <nav>
-        <a href="#" class="logo">Yvan • Portfolio</a>
+        <a href="#" class="logo"><span class="logo-mark">NY</span><span>Nshuti Yvan</span></a>
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -651,15 +712,11 @@
           <a href="#education">Education</a>
           <a href="#projects">Projects</a>
           <a href="#contact">Contact</a>
-          <div class="theme-toggle" id="themeToggle">
-            <span class="theme-toggle-btn">
-              <i class="fas fa-sun theme-icon"></i>
-            </span>
-            <span class="theme-icon"><i class="fas fa-sun"></i></span>
-            <span class="theme-icon"><i class="fas fa-moon"></i></span>
-          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+            <i class="fas fa-moon"></i>
+          </button>
         </div>
-        <button class="mobile-menu-btn">
+        <button class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
           <i class="fas fa-bars"></i>
         </button>
       </nav>
@@ -689,7 +746,7 @@
           </div>
           <div class="btn-container">
             <a href="#contact" class="btn">Contact Me</a>
-            <a href="cv.pdf" class="btn btn-outline">Download CV</a>
+            <!-- Hidden until the CV is updated: <a href="cv.pdf" class="btn btn-outline">Download CV</a> -->
           </div>
         </div>
       </div>
@@ -760,11 +817,11 @@
           <div class="experience-item" data-aos="fade-up">
             <div class="experience-header">
               <span class="company">MINICT x Mastercard Outreach</span>
-              <span class="duration">Present</span>
+              <span class="duration">2025</span>
             </div>
             <h4 class="role">Community Outreach Facilitator</h4>
             <div class="experience-description">
-              <p>Worked with student communities to introduce Big Data and built a machine learning project "Be Your Own Doctor" as part of the "1 Million Rwandan Coders" initiative.</p>
+              <p>During a one week outreach, worked with student communities to introduce Big Data and built a machine learning project "Be Your Own Doctor" as part of the "1 Million Rwandan Coders" initiative.</p>
             </div>
           </div>
           <div class="experience-item" data-aos="fade-up">
@@ -848,7 +905,7 @@
   <footer id="contact">
     <div class="container">
       <div class="footer-content">
-        <a href="#" class="footer-logo">Yvan • Portfolio</a>
+        <a href="#" class="footer-logo">Nshuti Yvan</a>
         <div class="footer-links">
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
@@ -877,37 +934,48 @@
     // Theme toggle functionality
     const themeToggle = document.getElementById('themeToggle');
     const body = document.body;
-    const savedTheme = localStorage.getItem('theme') || 
-                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    body.setAttribute('data-theme', savedTheme);
-    if (savedTheme === 'dark') {
-      document.querySelector('.theme-toggle-btn').innerHTML = '<i class="fas fa-moon theme-icon"></i>';
+    let savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    // The button shows the theme it switches to
+    function applyTheme(theme) {
+      body.setAttribute('data-theme', theme);
+      themeToggle.innerHTML = `<i class="fas fa-${theme === 'dark' ? 'sun' : 'moon'}"></i>`;
     }
+    applyTheme(savedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
     themeToggle.addEventListener('click', () => {
-      const currentTheme = body.getAttribute('data-theme');
-      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-      body.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      const icon = newTheme === 'dark' ? 'moon' : 'sun';
-      document.querySelector('.theme-toggle-btn').innerHTML = `<i class="fas fa-${icon} theme-icon"></i>`;
+      const newTheme = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(newTheme);
+      try { localStorage.setItem('theme', newTheme); } catch (e) {}
     });
 
-    // Mobile menu toggle
-    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-      const navLinks = document.querySelector('.nav-links');
-      navLinks.classList.toggle('active');
+    // Mobile menu
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    function setMenu(open) {
+      navLinks.classList.toggle('active', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuBtn.innerHTML = `<i class="fas fa-${open ? 'xmark' : 'bars'}"></i>`;
+    }
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenu(!navLinks.classList.contains('active'));
+    });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('active') && !navLinks.contains(e.target)) setMenu(false);
     });
 
-    // Smooth scrolling
+    // Smooth scrolling; closes the mobile menu after a tap
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function(e) {
         e.preventDefault();
-        document.querySelector(this.getAttribute('href')).scrollIntoView({
-          behavior: 'smooth'
-        });
-        if (window.innerWidth <= 768) {
-          document.querySelector('.nav-links').classList.remove('active');
+        const href = this.getAttribute('href');
+        if (href === '#') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
         }
+        setMenu(false);
       });
     });
 
