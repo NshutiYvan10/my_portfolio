@@ -981,12 +981,13 @@
     });
 
     // GSAP Animations for Hero Section
-    gsap.from(".profile-image img", {
+    gsap.from(".profile-image", {
       duration: 1.5,
       scale: 0.8,
       opacity: 0,
       ease: "elastic.out(1, 0.5)",
-      delay: 0.2
+      delay: 0.2,
+      clearProps: "transform,opacity"
     });
 
     gsap.from(".profile-text .greeting", {
@@ -1021,19 +1022,13 @@
       delay: 1
     });
 
-    gsap.from(".btn-container .btn", {
+    gsap.from(".btn-container", {
       duration: 0.8,
       y: 20,
       opacity: 0,
       ease: "power3.out",
-      stagger: 0.2,
       delay: 1.4,
-      onComplete: () => {
-        document.querySelectorAll(".btn-container .btn").forEach(btn => {
-          btn.style.opacity = "1";
-          btn.style.visibility = "visible";
-        });
-      }
+      clearProps: "transform,opacity"
     });
 
     // Particles.js Configuration
